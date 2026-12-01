@@ -1,0 +1,8 @@
+func q() int { return 7 / 2 }
+func d(a int, b int) int { return a / b }
+var x int = 7
+c := 7 / 2
+r := q()
+s := d(7, 2)
+t := x / 2
+echo "$c $r $s $t"

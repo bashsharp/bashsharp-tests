@@ -1,0 +1,7 @@
+type Job struct { ID int }
+func (j Job) Key() int {
+    return j.ID * 2
+}
+j := Job{ID: 7}
+k := j.Key()
+echo "k=$k"
