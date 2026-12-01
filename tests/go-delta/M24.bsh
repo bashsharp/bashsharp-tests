@@ -1,0 +1,12 @@
+import "errors"
+import "strings"
+func half(n int) (int, error) {
+    return 0, errors.New("odd")
+}
+func label(n int) (int, string) {
+    return n, strings.ToUpper("ok")
+}
+q, err := half(3)
+[ "$err" != nil ] && echo "q=$q err is set"
+n, s := label(7)
+echo "n=$n s=$s"
