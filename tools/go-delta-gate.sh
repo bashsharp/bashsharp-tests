@@ -23,12 +23,16 @@ while IFS=$'\037' read -r id surface spec production status reason workaround di
   cp "$FIX"/* "$work"/
   [ "$id" = I07 ] || printf 'module godelta\n\ngo 1.24\n' > "$work/go.mod"
   case "$fixture" in
+    *.check.bsh) cmd=("$BASHY_BIN" --bashsharp --check -c "$(cat "$work/$fixture")") ;;
     *.bsh) cmd=("$BASHY_BIN" --bashsharp "$fixture") ;;
     *)     cmd=("$BASHY_BIN" "$fixture") ;;
   esac
   (cd "$work" && "${cmd[@]}" >"$work/.stdout" 2>"$work/.stderr" </dev/null)
   got=$?
   bad=""
+  if [[ "$fixture" == *.check.bsh && -e "$work/check-executed" ]]; then
+    bad="$bad --check executed the script;"
+  fi
   [ "$got" = "$exit_want" ] || bad="$bad exit=$got want $exit_want;"
   if [ -f "$FIX/$id.out" ] && ! cmp -s "$work/.stdout" "$FIX/$id.out"; then
     bad="$bad stdout differs;"

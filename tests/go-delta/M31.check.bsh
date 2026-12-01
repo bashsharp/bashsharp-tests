@@ -1,0 +1,2 @@
+: > check-executed
+func g() int { return y + 1 }
