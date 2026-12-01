@@ -1,2 +1,7 @@
 q=0 err is set
 n=7 s=OK
+a=x b=8
+c=[] d=[] st=2
+operand
+call
+operand

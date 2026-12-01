@@ -4,4 +4,16 @@ func Max[T int | float64](a, b T) T {
     }
     return b
 }
+i := Max(3, 9)
+f := Max(2.5, 1.5)
+g := Max[float64](1.5, 2.5)
+k := Max[int](4, 2)
+echo "i=$i f=$f g=$g k=$k"
+# Outside the union: refused at the call, nothing bound.
+s := Max("a", "b")
+echo "s=[$s] st=$?"
+# Not supported: an int constant mixed with a float constant. Go infers
+# float64; here the call is refused, never answered with an empty value.
+m := Max(2, 1.5)
+echo "m=[$m] st=$?"
 echo done

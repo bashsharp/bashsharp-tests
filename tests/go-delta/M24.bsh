@@ -10,3 +10,19 @@ q, err := half(3)
 [ "$err" != nil ] && echo "q=$q err is set"
 n, s := label(7)
 echo "n=$n s=$s"
+# Operands before the call are read first, once, whether or not the call succeeds.
+func mk(n int) int {
+    echo call >> M24.log
+    return n * 2
+}
+func pair() (string, int) {
+    return "$(echo operand >> M24.log; echo x)", mk(4)
+}
+func broken() (string, int) {
+    return "$(echo operand >> M24.log; echo y)", nosuch(4)
+}
+a, b := pair()
+echo "a=$a b=$b"
+c, d := broken()
+echo "c=[$c] d=[$d] st=$?"
+cat M24.log
