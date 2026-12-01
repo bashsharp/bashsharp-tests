@@ -1,0 +1,2 @@
+var n int = 7 / 2
+echo "n=$n"

@@ -1,0 +1,5 @@
+func up(s string) string {
+    return s + "!"
+}
+u := up("$(echo hi)")
+echo "u=$u"
